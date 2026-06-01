@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ project_name }} Report</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background-color: #ffffff;
+            color: #111111;
+        }
+        h1, h2 {
+            color: #003366;
+        }
+        img {
+            max-width: 700px;
+            border: 1px solid #ccc;
+        }
+        .metric {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ project_name }}</h1>
+
+    <h2>Project Overview</h2>
+    <p>{{ overview }}</p>
+
+    <h2>Key Metrics</h2>
+    <div class="metric">Total Queries Handled: {{ total_queries }}</div>
+    <div class="metric">Main Features: {{ feature_count }}</div>
+    <div class="metric">Estimated Accuracy: {{ accuracy }}%</div>
+
+    <h2>Features</h2>
+    <ul>
+        {% for feature in features %}
+        <li>{{ feature }}</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Daily Query Chart</h2>
+    <img src="daily_queries.png" alt="Daily queries chart">
+
+    <h2>Conclusion</h2>
+    <p>{{ conclusion }}</p>
+</body>
+</html>
